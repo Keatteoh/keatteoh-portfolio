@@ -56,16 +56,34 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; let
 .quick { display: flex; gap: 8px; }
 
 .btn {
+  position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 8px;
   height: 40px; padding: 0 16px; border-radius: 999px;
   font: 600 14px/1 var(--font-body); text-decoration: none;
   border: 1.5px solid transparent;
-  transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+  transition: background-color .15s ease, border-color .2s ease;
 }
-.btn:hover { transform: translateY(-1px); }
-.btn-solid { background: var(--accent); color: var(--accent-ink); }
-.btn-ghost { border-color: var(--line); background: var(--surface); }
-.btn-ghost:hover { border-color: var(--fg); }
+/* Spotlight: a soft light follows the cursor (position set by /buttons.js) */
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+  background: radial-gradient(circle 70px at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+  transition: opacity .25s ease;
+}
+.btn:hover::before, .btn:focus-visible::before { opacity: 1; }
+.btn-solid { background: var(--accent); color: var(--accent-ink); --glow: rgba(255,255,255,.45); --wave: rgba(255,255,255,.45); }
+.btn-ghost { border-color: var(--line); background: var(--surface); --glow: color-mix(in srgb, var(--accent) 30%, transparent); --wave: color-mix(in srgb, var(--accent) 35%, transparent); }
+.btn-ghost:hover, .btn-ghost:focus-visible { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+/* Ripple from the click point */
+.ripple {
+  position: absolute; z-index: -1; border-radius: 50%; background: var(--wave);
+  transform: scale(0); pointer-events: none;
+  animation: ripple .55s cubic-bezier(.2,.6,.3,1) forwards;
+}
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+  .ripple { display: none; }
+}
 .btn-lg { height: 48px; padding: 0 22px; font-size: 15px; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
