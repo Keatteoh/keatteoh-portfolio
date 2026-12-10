@@ -80,6 +80,15 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; let
   animation: ripple .55s cubic-bezier(.2,.6,.3,1) forwards;
 }
 @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); font: 600 14px/1.2 var(--font-body);
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.35);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::before { transition: none; }
   .ripple { display: none; }

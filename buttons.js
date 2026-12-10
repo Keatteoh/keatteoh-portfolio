@@ -17,3 +17,23 @@ document.addEventListener('pointerdown', function (e) {
   b.appendChild(s);
   s.addEventListener('animationend', function () { s.remove(); });
 });
+
+// Email links: also copy the address, since many browsers have no mail app set up for mailto.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+  if (!a || !navigator.clipboard) return;
+  var addr = a.getAttribute('href').slice(7).split('?')[0];
+  navigator.clipboard.writeText(addr).then(function () {
+    var t = document.querySelector('.toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = 'Email copied: ' + addr;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }).catch(function () {});
+});
