@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DS Mezzo: a design system built in code · Keat Teoh</title>
+  <meta name="description" content="A personal design system: tokens designed in Kalka and built into CSS variables, and a React component library in Storybook. I designed every component and paired with Claude Code to build it." />
+  <meta property="og:image" content="/assets/img/ds-mezzo/cover.webp" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/">Keat Teoh</a>
+      <nav class="quick" aria-label="Résumé and profiles">
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/keato/" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg>
+          <span>LinkedIn</span>
+        <span class="sr-only"> (opens in new tab)</span></a>
+        <a class="btn btn-solid" href="/assets/Keat-Teoh-Resume.pdf" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          <span>Résumé</span>
+        <span class="sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="cs-hero wrap">
+      <a class="back" href="/#work"><span aria-hidden="true">←</span> All case studies</a>
+      <p class="meta"><span>04</span> Personal project · Designer and builder · 2026</p>
+      <h1>DS Mezzo: a design system built in code</h1>
+      <p class="lede">I wanted design to produce the front end, not just the specs for it. DS Mezzo is a token pipeline and a component library where prototypes are built from the same components engineers ship. I designed every component and made every decision, and I paired with Claude Code to build it.</p>
+      <dl class="snapshot">
+        <div><dt>Role</dt><dd>Designer and builder, paired with Claude Code</dd></div>
+        <div><dt>Tools</dt><dd>Kalka, Claude Code, React, Tailwind, shadcn/ui, Style Dictionary, Storybook</dd></div>
+        <div><dt>Timeline</dt><dd>December 2026, ongoing</dd></div>
+        <div><dt>Platform</dt><dd>Enterprise web, down to 375 px</dd></div>
+      </dl>
+      <figure class="cs-cover"><img src="/assets/img/ds-mezzo/cover.webp" alt="The DS Mezzo DataTable in Storybook: a table of purchase orders with sortable columns, status badges and row menus, next to the component sidebar" width="2160" height="954" /></figure>
+    </header>
+
+    <article class="cs-body wrap">
+      <section>
+        <h2><span class="num">The problem</span>Specs drift from code</h2>
+        <p>When the handoff is a spec, engineers rebuild the design in code, and from then on there are two versions. A colour changes in the design file but not in the app. A state gets added in code that was never designed. Over time nobody is sure which one is right.</p>
+        <p>I wanted one source of truth that product and engineering both use: tokens and components that live in code, documented in one place, so a prototype is built from the same parts as the shipped product. I also wanted to reuse it. <strong>Swap the tokens, and a new app gets its own look on the same components.</strong></p>
+        <p>This is a personal project. Nobody uses it yet and I haven't tested it with users, so this case study covers what I built and the decisions behind it.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">The system</span>Tokens flow one way</h2>
+        <p>Tokens start as variables in Kalka, the design tool I used. They're exported as W3C DTCG files, and <code>npm run tokens</code> builds them into CSS variables with Style Dictionary. Components use only those variables, and Storybook documents and tests the components. A change in Kalka reaches every component through one export.</p>
+        <figure class="fig wide">
+          <ol class="flow">
+            <li><strong>Kalka variables</strong>Designed in the design file</li>
+            <li><strong>DTCG export</strong>JSON files in <code>tokens/source/</code></li>
+            <li><strong>npm run tokens</strong>Style Dictionary build</li>
+            <li><strong>CSS variables</strong><code>--mz-…</code> in light and dark</li>
+            <li><strong>Components</strong>shadcn/ui on Radix</li>
+            <li><strong>Storybook</strong>Docs, stories and tests</li>
+          </ol>
+          <figcaption><strong>The token pipeline</strong>Nothing is edited by hand after the export. The build stops with an error if a collection is missing or Light and Dark don't match.</figcaption>
+        </figure>
+        <p>The tokens come in three layers:</p>
+        <ol class="levels">
+          <li><span><strong>Primitives:</strong> 80 colours in ramps, from Blue Spruce and Bronze to the neutrals and status colours. Only the Foundations pages show them.</span></li>
+          <li><span><strong>Semantic, per mode:</strong> 42 colour tokens with the same names in Light and Dark, such as <code>bg/canvas</code>, <code>text/primary</code> and <code>primary/hover</code>. Components use these, never primitives.</span></li>
+          <li><span><strong>Component:</strong> a bridge file points shadcn's theme variables at the semantic tokens, so a shadcn component picks up Mezzo without being rewritten.</span></li>
+        </ol>
+        <p>Alongside the colours there are 34 dimensions (spacing, radius, and control and avatar sizes) and hand-written motion and typography tokens. The palette is Blue Spruce for primary, Bronze for secondary, Ink for text, Parchment for the canvas, and Flame for small marks only, because it's 2.65:1 on Parchment.</p>
+        <p>The pipeline doesn't depend on Kalka. The build finds tokens by collection name (<code>Primitives</code>, <code>Semantic</code> with Light and Dark, and <code>Dimensions</code>), so a Figma export with the same names works too, and the design tool can be swapped. So far only Kalka exports have been used.</p>
+        <figure class="fig wide">
+          <img src="/assets/img/ds-mezzo/foundation.webp" alt="The Foundation page in Storybook: semantic colour swatches grouped into Background, Text, Border, Primary, Secondary and Danger, each labelled with its CSS variable" width="2160" height="1350" loading="lazy" />
+          <figcaption><strong>Foundation page</strong>Semantic colours grouped by role, each with its CSS variable. The page reads the token files, so it changes when they do.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2><span class="num">The workflow</span>Design first, review, then build</h2>
+        <p>Every component goes through the same steps, written into the repo's CLAUDE.md so each Claude Code session follows them. <strong>It's designed in Kalka first,</strong> using only existing variables and components, with every variant and state as its own frame. If it needs a new token, the token is listed and waits for my approval.</p>
+        <p><strong>Then work stops for review.</strong> Claude summarises what it designed and the states it wasn't sure about, and I approve or send it back. No code is written before that. <strong>After approval it's built</strong> from the approved frames and compared with the design in Storybook, and any differences are listed before the commit.</p>
+        <figure class="fig wide">
+          <img src="/assets/img/ds-mezzo/kalka-components.webp" alt="The Components page of the DS Mezzo Kalka file, with each component variant and state in its own frame" width="2160" height="1350" loading="lazy" />
+          <figcaption><strong>Components in Kalka</strong>Each variant and state is its own frame, so the review covers every state before any code exists.</figcaption>
+        </figure>
+        <p>Each component ships in one pull request: a design commit with the saved Kalka file, the code commits, and a changelog entry. All 23 merged pull requests have an entry. An organism isn't done until it has stories for every state in light and dark, a docs page with a micro-interaction spec, play tests that include the keyboard, and no accessibility violations. Today that's about 300 stories and about 100 play tests, and the accessibility addon checks every story.</p>
+        <figure class="fig">
+          <img src="/assets/img/ds-mezzo/button-spec.webp" alt="The Button docs page in Storybook, showing the micro-interaction spec: trigger, rules for loading and repeat clicks, and a feedback table of what changes on hover, pressed, focus, loading and done, with the tokens for each" width="1302" height="1983" loading="lazy" />
+          <figcaption><strong>Button micro-interaction spec</strong>What triggers the button, the rules it follows while loading, and what changes at each moment, with the token behind each change.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2><span class="num">Decisions</span>What I chose, and why</h2>
+        <ul class="points">
+          <li><strong>Design in Kalka, but don't lock the pipeline to it.</strong>Kalka holds the variables and the frames, and its MCP server lets Claude Code read the design and export tokens without a manual step. The token build reads collection names rather than one tool's format, so the design tool can change without touching the code.</li>
+          <li><strong>Add a token, don't patch one button.</strong>The destructive Button's red label on its tinted red fill measured 4.23:1, under the 4.5:1 minimum. I added <code>danger/text</code> in Kalka for danger text on tinted fills, which brought it to 5.40:1. The Badge later got <code>success/text</code>, <code>warning/text</code> and <code>info/text</code> for the same reason.</li>
+          <li><strong>Sizes come from control tokens.</strong>Button sizes map to <code>size/control</code> tokens at 36, 44 and 52 px, and icon buttons, icons and padding scale with them. Fields and menus use the same tokens, so controls line up, and a size change happens once, in Kalka.</li>
+          <li><strong>Keep the Radix Toast, add a <code>toast()</code> helper.</strong>The Toast was already built on Radix and matched the Kalka design. Rather than replace it, I added <code>toast({ tone, title, action })</code>, so any component can show a toast without managing state, and one <code>Toaster</code> per app that keeps at most three open.</li>
+          <li><strong>Motion only from tokens, and off under reduced motion.</strong>Durations and easings are tokens, and every animation has a reduced-motion fallback. Checking that caught the Tooltip: Radix's open and close animations outranked the reduced-motion rule, so it needed a fix.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">Catching it in review</span>The DataTable</h2>
+        <p>The first DataTable worked. It had sorting, row selection with a bulk bar, pagination, row menus, a dense variant, and empty, loading and error states, built on TanStack Table. But it was a purchase order table: the columns, status badges, actions and copy were built into the component, so no other app could use it.</p>
+        <p>I caught that in review and had it rebuilt as a generic <code>DataTable&lt;T&gt;</code>. Columns, rows, row and bulk actions, and the empty and error messages now come in as props, and the purchase order setup moved into the sample data.</p>
+        <div class="fig-grid wide">
+          <figure class="fig"><img src="/assets/img/ds-mezzo/datatable.webp" alt="The DataTable in light mode: ten purchase orders with PO number, vendor, requester, amount, status and date columns, and pagination below" width="1920" height="1050" loading="lazy" /></figure>
+          <figure class="fig"><img src="/assets/img/ds-mezzo/datatable-dark.webp" alt="The DataTable in dark mode with two rows selected and the bulk bar showing Export and Delete" width="1920" height="1140" loading="lazy" /></figure>
+        </div>
+        <p>Then I checked it at 375 px. The empty and error messages were centred across the full table width, so they sat off-screen. The bulk bar pushed Delete past the edge, and the pagination was squeezed into a column.</p>
+        <p>I designed a narrow layout in Kalka first, six frames at 375 px, then had it built. The checkbox and first column stay in place while the rest scrolls, with an edge shadow once it has scrolled. The bulk bar wraps onto two lines, and actions that don't fit move into a More menu. Pagination wraps onto two lines, and messages centre in the visible width. It added one token, <code>shadow/sticky-edge</code>, and a rule: only organisms may use shadows, and only where they explain depth.</p>
+        <div class="fig-grid wide">
+          <figure class="fig">
+            <img src="/assets/img/ds-mezzo/mobile-before-selection.webp" alt="Before: the DataTable at 375 px with two rows selected. Delete is pushed off the right edge, Next is cut off, and the pagination text wraps one word per line" width="910" height="1720" loading="lazy" />
+            <figcaption><strong>Before</strong>The bulk bar and pagination at 375 px, before the narrow layout.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="/assets/img/ds-mezzo/mobile-after-selection.webp" alt="After: the DataTable at 375 px with two rows selected. The bulk bar wraps so Export and Delete sit on their own line, the PO number column stays fixed, and pagination sits on two lines" width="910" height="1720" loading="lazy" />
+            <figcaption><strong>After</strong>The bulk bar wraps, the first column stays fixed, and pagination takes two lines.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="/assets/img/ds-mezzo/mobile-before-empty.webp" alt="Before: the empty DataTable at 375 px. The message is off-screen, with only the start of one line visible at the right edge" width="910" height="880" loading="lazy" />
+            <figcaption><strong>Before</strong>The empty state at 375 px: the message is off-screen.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="/assets/img/ds-mezzo/mobile-after-empty.webp" alt="After: the empty DataTable at 375 px, with the message No purchase orders yet and a New purchase order button centred on screen" width="910" height="880" loading="lazy" />
+            <figcaption><strong>After</strong>The message centres in the visible width.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">Reflection</span>What I learned</h2>
+        <ul class="points">
+          <li><strong>AI writes the code; judgment decides what it builds.</strong>The first DataTable worked and was still the wrong component. Claude built what it was asked for. It took a review to see that the ask was too narrow.</li>
+          <li><strong>A review gate matters more than prompt wording.</strong>Stopping after the design and before any code means I review a frame, which is cheaper to change than a component. No prompt replaces that stop.</li>
+          <li><strong>Write the standards down.</strong>Tokens and a definition of done in CLAUDE.md keep quality the same from one session to the next. Each session starts from the same rules, not from what I remember to ask for.</li>
+          <li><strong>Commit at every step.</strong>Small commits keep each change easy to review and undo. They're also why the before screenshots on this page exist: I rebuilt the old DataTable from the history.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">Status</span>Where it stands</h2>
+        <p>DS Mezzo is <a href="https://keatteoh.github.io/ds-mezzo/" target="_blank" rel="noopener">live in Storybook<span class="sr-only"> (opens in new tab)</span></a> and rebuilds on every push. It has 20 atoms, 8 molecules and 4 organisms (DataTable, FilterPanel, PageHeader and Toast), built across 23 pull requests between 10 and 29 December 2026. When Storybook runs locally it also serves an MCP server, so coding agents can look up components and stories.</p>
+        <div class="today"><p class="kicker">What's next</p><p>Layout patterns for a list view, an entity detail page and a wizard. Interactive page prototypes built from the components with mock data. Publishing the package to npm. A small usability test. And evals that check whether AI agents use the system correctly.</p><p><a class="more" href="/how-i-work/">How I work now <span aria-hidden="true">→</span></a></p></div>
+      </section>
+    </article>
+
+    <nav class="next wrap" aria-label="Next case study">
+      <p class="next-label">Next case study</p>
+      <a class="next-card" href="/work/projects/">
+        <img src="/assets/img/projects/splash.png" alt="" width="1742" height="769" loading="lazy" />
+        <div>
+          <p class="meta"><span>01</span> Thrive TRM</p>
+          <h2>Projects: one search, many people</h2>
+          <p>The core recruiting workflow, and a client portal that reached 2,000+ hiring-team users in five months.</p>
+          <span class="more">Read the case study <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer wrap">
+    <p><a href="/">Home</a> · <a href="/assets/Keat-Teoh-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (opens in new tab)</span></a> · <a href="https://www.linkedin.com/in/keato/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a> · <a href="mailto:keat.teoh@gmail.com">keat.teoh@gmail.com</a></p>
+    <p>© Keat Teoh</p>
+  </footer>
+  <script src="/case.js" defer></script>
+  <script src="/buttons.js?v=3" defer></script>
+</body>
+</html>

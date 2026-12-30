@@ -305,6 +305,16 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 .today p:last-child { margin-bottom: 0; }
 .today .more { font-size: 15px; }
 
+/* Step-by-step flow diagram (DS Mezzo token pipeline): a row of steps, stacked on phones */
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; }
+.flow li { position: relative; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 14px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.flow li strong { display: block; margin-bottom: 4px; font-size: 15px; }
+.flow li:not(:last-child)::after { content: "→" / ""; position: absolute; top: 50%; right: -21px; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+@media (max-width: 860px) {
+  .flow { grid-template-columns: 1fr; gap: 26px; }
+  .flow li:not(:last-child)::after { content: "↓" / ""; top: auto; bottom: -25px; right: auto; left: 50%; transform: translateX(-50%); }
+}
+
 /* Homepage band */
 .now { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-bottom: 40px; padding: 28px 32px; border-radius: 24px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
 .now h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; margin-bottom: 8px; }
